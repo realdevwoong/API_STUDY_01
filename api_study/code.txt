@@ -1,0 +1,57 @@
+OpenAI API의 활용 (공식문서)
+
+인터페이스 제공-> 텍스트 생성, 자연어 처리, 컴퓨터 비전 등등 ->  state-of-the-art AI models(최신 AI모델을 쓸 수 있음)
+https://platform.openai.com/docs/overview
+
+https://github.com/openai/openai-python
+
+
+role 
+
+developer 
+--> 함수 정의와 같이 시스템의 규칙과 비즈니스 로직을 제공
+--> 너는 친절한 어시스턴트야. 
+--> 사용자 메시지 보다 우선적으로 사용 
+
+user
+--> 최종 사용자가 제공하는 지침, 질문
+
+assistant
+
+--> 답변을 어떻게 할지? 참고할 것
+
+[
+  {"role": "developer", "content": "너는 친절한 어시스턴트야. 항상 영어로 대답해}
+  {"role": "user", "content": "2 + 2는 뭐야?"},
+  {"role": "assistant", "content": "The answer is 4."}
+]
+
+벡터 DB
+일반 DB:
+
+정형 데이터(숫자, 문자열 등), 문서, 키-값 형태 데이터를 저장합니다.
+
+예: 회원 정보, 재고 정보, 금융 거래 기록 등
+
+벡터 DB:
+
+텍스트, 이미지, PDF 등 다양한 형태의 데이터를 **벡터(숫자 배열)**로 변환하여 저장합니다.
+
+예: 질문 응답 시스템, 문서 검색, 추천 시스템 
+
+DB-> 정확도를 바탕으로 일치 
+VectorDB-> 의미 기반의 유사도 검색, 질문과 가장 관련이 있는 데이터를  가져옴 
+
+MCP는 모델(LLM)과 외부 기능/서비스 간 상호작용을 표준화하는 프로토콜
+AI 모델이 외부 도구/데이터와 안전하고 일관되게 통신하기 위한 규칙
+AI가 호출할 수 있는 API/서비스 집합
+리소스 제공(Resources):
+툴 호출(Tool Calling):
+Prompt 제공:
+외부 서비스 연결:
+Connector -> 외부 서비스를 연결(Google Drive, Dropbox)
+MCP SERVER -> 개발자가 직접 만든 기능을 외부 모델/클라이언트가 호출할 수 있도록 
+
+MCP Client 
+
+사용자의 요청을 받고 적절한 툴(MCP SERVER, Connector)
